@@ -1,45 +1,20 @@
 ---
 id: data-markdown-table-csv
-title: Data Markdown Table Csv
-stack: python3
+title: A converter from Markdown tables to CSV
+stack: python
+priority: 3
 status: draft
-description: "A converter from Markdown tables to CSV"
-acceptance_criteria:
-  - CI is green on main within 2 minutes of a push.
-  - The CLI runs from a clean checkout with python -m data_markdown_table_csv.cli.
-  - pytest passes locally and in CI.
-  - landing page at landing/index.html for actual software only (never games), a single static file with inline CSS, no build step and no external CDN/fonts/network assets, viewable at /landing/ with python3 -m http.server; it carries the product title, what it is, who it is for, v1-only features, accurate install/run steps from the README, one concrete example and a README link, README.md links to it, and a guard test fails if it is missing or lacks the title or run instructions
+acceptance:
+  - a file with two Markdown tables produces two CSV outputs with correct headers and rows
+  - cells containing commas or quotes are quoted per CSV rules; escaped pipes in cells survive as literal pipes
+  - separator rows (---) are not emitted as data rows
+  - `python3 -m pytest` covers header/row parsing, quoting, escaped pipes and multi-table files
 ---
 
-# Data Markdown Table Csv
+## What it is
 
-## Problem
+A CLI that extracts GitHub-flavored Markdown tables from a text file and writes each table as CSV (one file per table, or stdout for the first table). Cell text is trimmed and pipe-escaping is handled.
 
-<!-- What problem does this product solve? One or two paragraphs. -->
+## Prove
 
-## Users
-
-<!-- Who uses it, and in what situation? -->
-
-## Scope (v1)
-
-<!-- Bullet the smallest thing that is useful. Nothing aspirational. -->
-
-## Non-goals
-
-<!-- What this product deliberately does not do. -->
-
-## Acceptance criteria
-
-- [ ] CI is green on `main` within 2 minutes of a push.
-- [ ] The CLI runs from a clean checkout:
-      `PYTHONPATH=src python -m data_markdown_table_csv.cli Tester`
-- [ ] `python -m pytest` passes locally and in CI.
-- [ ] `README.md` explains how to run it.
-- [ ] landing page at landing/index.html (actual software only, never games): single static file, inline CSS, no build or network assets; title, what it is, who it is for, v1-only features, accurate install/run steps, one example, README link; README.md links to it; guard test
-
-Games are excluded from the landing-page criterion; see the factory backlog template for the classification.
-
-## Open questions
-
-<!-- Anything an agent must not guess about. Ask before building. -->
+Prove: `python3 -m pytest` passes; include a README section with usage examples.
